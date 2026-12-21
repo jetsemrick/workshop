@@ -1,13 +1,8 @@
-import Link from "next/link";
-import { getSortedPostsData } from "@/lib/posts";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { formatDate } from "@/lib/utils";
 
 export default function Home() {
-  const allPostsData = getSortedPostsData();
-
   return (
     <div className="space-y-16">
       <section className="space-y-6">
@@ -15,7 +10,7 @@ export default function Home() {
           Jet Semrick
         </h1>
         <p className="max-w-2xl text-lg text-foreground/60 leading-relaxed">
-          I&apos;m a software engineer and debate teacher. Currently, I&apos;m helping build Cursor. Previously, I co-founded Avallon (YCombinator X25) and coached policy debate at the Taipei American School. I studied computer science at the University of Kansas and Cornell Tech. Based in New York City.
+          I&apos;m a software engineer and debate teacher. Currently, I&apos;m a field engineer at SpaceX Super Intelligence via acquisition of Cursor. Previously, I co-founded Avallon (YCombinator X25) and coached policy debate at the Taipei American School. I studied computer science at the University of Kansas and Cornell Tech.
         </p>
         <div className="flex gap-4">
           <a
@@ -45,28 +40,6 @@ export default function Home() {
             <Linkedin size={18} />
             <span>LinkedIn</span>
           </a>
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-medium text-foreground">Writing</h2>
-          <Link href="/writing" className="text-sm text-foreground/60 hover:text-foreground transition-colors">View all</Link>
-        </div>
-        <div className="flex flex-col space-y-4">
-          {allPostsData.slice(0, 3).map(({ id, date, title }) => (
-            <Link
-              key={id}
-              href={`/writing/${id}`}
-              className="group flex flex-col sm:flex-row sm:items-center justify-between py-3 border-b border-transparent hover:border-neutral-100 transition-colors"
-            >
-              <span className="font-medium text-foreground group-hover:underline decoration-neutral-400 underline-offset-4">{title}</span>
-              <span className="text-sm text-foreground/40 mt-1 sm:mt-0">{formatDate(date)}</span>
-            </Link>
-          ))}
-          {allPostsData.length === 0 && (
-             <p className="text-foreground/60 text-sm">No posts found.</p>
-          )}
         </div>
       </section>
 

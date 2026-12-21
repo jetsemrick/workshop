@@ -16,7 +16,7 @@ export default function BlogIndex() {
       <div className="space-y-4">
         <h1 className="text-3xl font-medium tracking-tight text-foreground">Writing</h1>
         <p className="text-lg text-foreground/60 max-w-xl">
-          Essays and commentary
+          Essays
         </p>
       </div>
 
