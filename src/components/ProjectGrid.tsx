@@ -1,38 +1,56 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, Pen } from "lucide-react";
+
+const projects = [
+  {
+    title: "Avallon",
+    description:
+      "Co-founded a YC-backed startup automating insurance claims. Raised $4.6M in seed funding.",
+    href: "https://avallon.ai",
+    mark: (
+      <Image src="/avallon-mark.svg" alt="" width={24} height={24} unoptimized />
+    ),
+  },
+  {
+    title: "Bailey",
+    description:
+      "A digital flowing tool for tracking arguments during competitive debate.",
+    href: "https://bailey.jetsemrick.com",
+    mark: <Pen aria-hidden="true" size={24} strokeWidth={1.75} />,
+  },
+];
 
 export function ProjectGrid() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <ProjectCard
-        title="Avallon"
-        description="YCombinator X25 startup."
-        href="https://avallon.ai"
-      />
-      <ProjectCard
-        title="Bailey"
-        description="A debate application for flowing."
-        href="https://bailey.jetsemrick.com"
-      />
-    </div>
-  );
-}
-
-function ProjectCard({ title, description, href = "#" }: { title: string; description: string; href?: string }) {
-  return (
-    <div
-      className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 p-6 transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] hover:border-neutral-300 hover:shadow-sm"
-    >
-       <div className="flex flex-col h-full justify-between">
-          <div>
-             <h3 className="font-medium text-foreground">{title}</h3>
-             <p className="mt-2 text-sm text-foreground/60">{description}</p>
-          </div>
-          <div className="mt-4 flex items-center gap-2 text-xs font-medium text-foreground/40 group-hover:text-foreground/80 transition-colors">
-            <span>View Project</span> <ArrowRight size={12} />
-          </div>
-       </div>
-       <Link href={href} className="absolute inset-0" target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} />
-    </div>
+    <ul className="space-y-6">
+      {projects.map(({ title, description, href, mark }) => (
+        <li key={href}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-start gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span className="size-6 shrink-0">{mark}</span>
+            <div>
+              <h3 className="flex items-center gap-1 font-medium">
+                <span className="underline-offset-4 group-hover:underline">
+                  {title}
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={16}
+                  className="text-foreground/60 group-hover:text-foreground"
+                />
+                <span className="sr-only">(opens in a new tab)</span>
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/70">
+                {description}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
