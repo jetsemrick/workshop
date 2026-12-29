@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Pen } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const projects = [
   {
@@ -16,7 +16,16 @@ const projects = [
     description:
       "A digital flowing tool for tracking arguments during competitive debate.",
     href: "https://bailey.jetsemrick.com",
-    mark: <Pen aria-hidden="true" size={24} strokeWidth={1.75} />,
+    mark: (
+      <Image
+        src="/bailey-mark.svg"
+        alt=""
+        width={24}
+        height={24}
+        className="size-6 object-contain"
+        unoptimized
+      />
+    ),
   },
 ];
 
