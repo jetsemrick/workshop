@@ -1,3 +1,4 @@
+import { PhotoSlideshow } from "@/components/PhotoSlideshow";
 import { getAllPostIds, getPostData } from "@/lib/posts";
 import { Metadata } from "next";
 import { formatDate } from "@/lib/utils";
@@ -43,6 +44,9 @@ export default async function Post(props: { params: Promise<{ slug: string }> })
         className="prose prose-neutral max-w-none prose-headings:font-medium prose-a:text-foreground prose-a:decoration-neutral-400 prose-a:underline-offset-4 hover:prose-a:decoration-foreground transition-colors"
         dangerouslySetInnerHTML={{ __html: postData.contentHtml || "" }}
       />
+      {postData.photos?.length ? (
+        <PhotoSlideshow photos={postData.photos} />
+      ) : null}
     </article>
   );
 }

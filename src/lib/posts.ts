@@ -6,11 +6,17 @@ import html from 'remark-html';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
 
+export interface Photo {
+  src: string;
+  alt: string;
+}
+
 export interface PostData {
   id: string;
   date: string;
   title: string;
   description?: string;
+  photos?: Photo[];
   contentHtml?: string;
 }
 
@@ -35,7 +41,7 @@ export function getSortedPostsData(): PostData[] {
     // Combine the data with the id
     return {
       id,
-      ...(matterResult.data as { date: string; title: string; description?: string }),
+      ...(matterResult.data as Omit<PostData, 'id' | 'contentHtml'>),
     };
   });
   // Sort posts by date
@@ -79,7 +85,7 @@ export async function getPostData(id: string): Promise<PostData> {
   return {
     id,
     contentHtml,
-    ...(matterResult.data as { date: string; title: string; description?: string }),
+    ...(matterResult.data as Omit<PostData, 'id' | 'contentHtml'>),
   };
 }
 
